@@ -6,13 +6,15 @@ const { MENU } = require("../data/menu");
 
 const PERSEN_PAJAK = 0.1; // pajak 10%
 const BIAYA_LAYANAN = 2000; // biaya layanan per pesanan
+const PERSEN_DISKON = 10; // diskon mahasiswa 10%
+const MAKS_DISKON = 10000; // batas diskon per pesanan
 
 function cariMenu(id) {
   return MENU.find((m) => m.id === Number(id));
 }
 
 // items: [{ id, jumlah }]
-function hitungRincian(items) {
+function hitungRincian(items, mahasiswa = false) {
   let subtotal = 0;
   for (const item of items) {
     const menu = cariMenu(item.id);
@@ -20,10 +22,12 @@ function hitungRincian(items) {
     subtotal += menu.harga * item.jumlah;
   }
 
-  const pajak = Math.round(subtotal * PERSEN_PAJAK);
-  const total = subtotal + pajak + BIAYA_LAYANAN;
+  // Diskon dibulatkan ke bawah, pajak dihitung setelah diskon.
+  const diskon = mahasiswa ? Math.min(Math.floor((subtotal * PERSEN_DISKON) / 100), MAKS_DISKON) : 0;
+  const pajak = Math.round((subtotal - diskon) * PERSEN_PAJAK);
+  const total = subtotal - diskon + pajak + BIAYA_LAYANAN;
 
-  return { subtotal, pajak, biaya_layanan: BIAYA_LAYANAN, total };
+  return { subtotal, diskon, pajak, biaya_layanan: BIAYA_LAYANAN, total };
 }
 
 module.exports = { hitungRincian, cariMenu };

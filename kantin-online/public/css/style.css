@@ -47,6 +47,7 @@ button:hover { background: #18573f; }
 #isi-keranjang { list-style: none; padding: 0; margin: 0 0 12px; }
 #isi-keranjang li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee; }
 .kosong { color: #999; }
+.cek-mahasiswa { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; cursor: pointer; }
 .rincian { width: 100%; border-collapse: collapse; margin: 8px 0 14px; }
 .rincian td { padding: 4px 0; }
 .rincian td:last-child { text-align: right; }
